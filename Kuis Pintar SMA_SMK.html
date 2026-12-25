@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis Pintar SMA/SMK</title>
+<meta name="claude:search" content="Web kuis pilihan ganda untuk siswa SMA dan SMK Indonesia. Pilih mata pelajaran seperti TKJ, IPA, IPS, MTK, persiapan PTN, wawasan kebangsaan Paskibraka, TIU, Fisika, Kimia, Biologi, dan Sejarah, lalu lihat skor dan kirim hasil lewat email. Tampilan ceria ala Gen Z untuk HP dengan banyak soal, mirip aplikasi latihan soal.">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#0f1b33;--mut:#5a667d;--ac:#f2a900;--ok:#1b8a4b;--no:#c0392b;--bd:#d5dce8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--card:#16213a;--ink:#eaf0fb;--mut:#9aa8c4;--bd:#2a3858;--ok:#4cc585;--no:#ff7a6b}}
+:root[data-theme="dark"]{--bg:#0d1526;--card:#16213a;--ink:#eaf0fb;--mut:#9aa8c4;--bd:#2a3858;--ok:#4cc585;--no:#ff7a6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+#app{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.8rem;line-height:1.15;margin:8px 0}
+.m{color:var(--mut);margin:4px 0 16px}
+label{display:block;font-weight:700;margin-bottom:16px}
+input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:2px solid var(--bd);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.s{padding:16px 10px;min-height:64px;background:var(--card);border:2px solid var(--bd);border-radius:10px;font-weight:700;text-align:left}
+.s:hover,.s:focus-visible{border-color:var(--ac)}
+.o{display:block;width:100%;margin:8px 0;padding:14px;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:8px}
+.o:hover:not(:disabled){border-color:var(--ac)}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.o.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,var(--card))}
+.p{padding:13px 20px;background:var(--ac);color:#2a1d00;border:0;border-radius:8px;font-weight:700;margin:6px 8px 6px 0}
+.p.l{background:var(--card);color:var(--ink);border:2px solid var(--bd)}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.q{font-size:1.2rem;font-weight:700;margin:12px 0}
+.big{font-size:3.4rem;font-weight:700;line-height:1}
+.w{background:var(--card);border-left:4px solid var(--no);padding:10px 12px;margin:10px 0;border-radius:4px}
+footer{margin-top:28px;padding-top:14px;border-top:2px solid var(--bd);color:var(--mut)}
+a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+:root{--bg:#fff4fa;--card:#fff;--ink:#1a1033;--mut:#6b5f86;--ac:#ff3d9a;--bd:#1a1033;--y:#ffe14d;--v:#7c5cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140b2a;--card:#221447;--ink:#fff;--mut:#b9a9e6;--bd:#fff}}
+:root[data-theme="dark"]{--bg:#140b2a;--card:#221447;--ink:#fff;--mut:#b9a9e6;--bd:#fff}
+h1{font-size:2.4rem;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,var(--ac),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.s,.o,.p,input{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:14px}
+.s{color:#1a1033;font-size:1rem;font-weight:900}
+.s:nth-child(4n+1){background:#ffe14d}.s:nth-child(4n+2){background:#7cf5c8}.s:nth-child(4n+3){background:#ff9ad0}.s:nth-child(4n+4){background:#b9a8ff}
+.s:active,.o:active,.p:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.o{font-weight:700}
+.o.ok{background:#7cf5c8;color:#1a1033}.o.no{background:#ff9ab0;color:#1a1033}
+.p{background:var(--ac);color:#fff;font-weight:900}.p.l{background:var(--card);color:var(--ink)}
+.bar{height:14px;border:3px solid var(--ink);border-radius:99px;background:var(--card)}
+.bar i{background:linear-gradient(90deg,var(--y),var(--ac));border-radius:99px}
+.q{font-size:1.3rem;font-weight:900}
+.big{font-size:5rem;font-weight:900;color:var(--ac)}
+.w{border:3px solid var(--ink);border-left-width:8px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){.o.ok{animation:pop .3s}@keyframes pop{50%{transform:scale(1.04)}}}
+</style></head><body><div id="app"></div>
+<script>
+const EM="sbh.honesto88@gmail.com";
+const D={
+"Pengetahuan Umum":[
+["Ibu kota Australia adalah…",["Sydney","Canberra","Melbourne","Perth"],1],
+["Proklamasi kemerdekaan Indonesia dibacakan pada…",["17 Agustus 1944","17 Agustus 1945","1 Juni 1945","28 Oktober 1928"],1],
+["Benua terluas di dunia adalah…",["Afrika","Asia","Eropa","Amerika"],1],
+["Jumlah sila dalam Pancasila adalah…",["4","5","6","7"],1],
+["Mata uang Jepang adalah…",["Yen","Won","Yuan","Baht"],0],
+["Penemu bola lampu pijar yang terkenal adalah…",["Thomas Edison","Albert Einstein","Isaac Newton","Nikola Tesla"],0],
+["Presiden pertama Indonesia adalah…",["Soeharto","Soekarno","B.J. Habibie","Megawati"],1],
+["Samudra terluas di dunia adalah…",["Atlantik","Hindia","Pasifik","Arktik"],2],
+["Hewan tercepat di darat adalah…",["Singa","Cheetah","Kuda","Rusa"],1],
+["Lagu kebangsaan Indonesia adalah…",["Garuda Pancasila","Indonesia Raya","Halo-Halo Bandung","Maju Tak Gentar"],1],
+["Negara berpenduduk terbanyak di Asia Tenggara adalah…",["Indonesia","Thailand","Vietnam","Filipina"],0],
+["Gunung tertinggi di dunia adalah…",["K2","Everest","Kilimanjaro","Fuji"],1],
+["Hari Pendidikan Nasional diperingati pada…",["2 Mei","20 Mei","17 Agustus","10 November"],0],
+["Ibu kota Jepang adalah…",["Osaka","Kyoto","Tokyo","Nagoya"],2],
+["Planet yang dijuluki planet merah adalah…",["Venus","Mars","Jupiter","Saturnus"],1]],
+"TKJ":[
+["LAN adalah singkatan dari…",["Local Area Network","Large Area Network","Long Access Node","Linked Area Net"],0],
+["Alamat IP versi 4 terdiri dari berapa bit?",["16","32","64","128"],1],
+["Perangkat yang menghubungkan dua jaringan berbeda adalah…",["Hub","Switch","Router","Repeater"],2],
+["Kabel UTP umumnya memakai konektor…",["RJ-45","BNC","USB","HDMI"],0],
+["Protokol web yang terenkripsi adalah…",["HTTP","FTP","HTTPS","SMTP"],2],
+["Perangkat input untuk mengetik adalah…",["Keyboard","Monitor","Speaker","Printer"],0],
+["Layanan yang menerjemahkan nama domain menjadi alamat IP adalah…",["DHCP","DNS","FTP","NAT"],1],
+["Topologi yang semua perangkatnya terhubung ke satu titik pusat adalah…",["Bus","Ring","Star","Mesh"],2],
+["Port default HTTP adalah…",["21","25","80","443"],2],
+["Satuan data terkecil pada komputer adalah…",["Byte","Bit","Kilobyte","Megabyte"],1],
+["Sistem operasi buatan Microsoft adalah…",["Linux","Windows","macOS","Android"],1],
+["Perangkat yang memancarkan sinyal Wi-Fi adalah…",["Access Point","Scanner","Webcam","Joystick"],0],
+["CPU adalah singkatan dari…",["Central Processing Unit","Computer Power Unit","Central Program Unit","Core Process Unit"],0],
+["Kabel jaringan yang memakai cahaya adalah…",["UTP","Koaksial","Fiber optik","Serial"],2],
+["Perintah untuk mengecek koneksi ke suatu host adalah…",["ping","copy","move","print"],0]],
+"IPA":[
+["Rumus kimia air adalah…",["CO2","H2O","O2","NaCl"],1],
+["Planet terdekat dari Matahari adalah…",["Venus","Merkurius","Mars","Bumi"],1],
+["Satuan gaya dalam SI adalah…",["Joule","Watt","Newton","Pascal"],2],
+["Organel sel penghasil energi adalah…",["Ribosom","Mitokondria","Nukleus","Lisosom"],1],
+["Gas yang diserap tumbuhan saat fotosintesis adalah…",["Oksigen","Nitrogen","Karbon dioksida","Hidrogen"],2],
+["Zat hijau daun disebut…",["Klorofil","Stomata","Xilem","Floem"],0],
+["Hukum I Newton disebut hukum…",["Aksi reaksi","Kelembaman","Gravitasi","Percepatan"],1],
+["Unsur dengan lambang Fe adalah…",["Fosfor","Fluor","Besi","Perak"],2],
+["Organ untuk pertukaran gas pada manusia adalah…",["Paru-paru","Lambung","Ginjal","Hati"],0],
+["Kecepatan cahaya sekitar…",["300.000 km/s","3.000 km/s","30.000 km/s","300 km/s"],0],
+["Perubahan wujud cair menjadi gas disebut…",["Menguap","Membeku","Mencair","Menyublim"],0],
+["Lapisan bumi paling luar disebut…",["Kerak bumi","Mantel","Inti luar","Inti dalam"],0],
+["Alat untuk melihat benda yang sangat kecil adalah…",["Mikroskop","Teleskop","Periskop","Kamera"],0],
+["Sumber energi utama dalam makanan adalah…",["Karbohidrat","Vitamin","Mineral","Air"],0],
+["Gaya yang menarik benda ke pusat bumi disebut…",["Gaya gravitasi","Gaya gesek","Gaya magnet","Gaya pegas"],0]],
+"IPS":[
+["Sumpah Pemuda diikrarkan pada tahun…",["1908","1928","1945","1950"],1],
+["Ilmu yang mempelajari masyarakat adalah…",["Geologi","Sosiologi","Biologi","Astronomi"],1],
+["ASEAN berdiri pada tahun…",["1955","1967","1975","1998"],1],
+["Menurut hukum permintaan, jika harga naik maka jumlah barang yang diminta…",["Naik","Turun","Tetap","Tak terbatas"],1],
+["Garis khatulistiwa berada pada lintang…",["0°","23,5°","66,5°","90°"],0],
+["Kerajaan Hindu tertua di Indonesia adalah…",["Majapahit","Kutai","Sriwijaya","Mataram"],1],
+["Uang berfungsi sebagai…",["Alat tukar","Hiasan","Senjata","Hukuman"],0],
+["Ibu kota provinsi Jawa Barat adalah…",["Bandung","Bogor","Bekasi","Cirebon"],0],
+["Lembaga yang membuat undang-undang di Indonesia adalah…",["DPR","KPK","BPK","MA"],0],
+["Perang Dunia II berakhir pada tahun…",["1918","1939","1945","1950"],2],
+["Pemerintahan di Indonesia dipimpin oleh…",["Presiden","Ketua DPR","Hakim","Gubernur BI"],0],
+["Kegiatan menggunakan barang dan jasa disebut…",["Konsumsi","Produksi","Distribusi","Investasi"],0],
+["Letak astronomis Indonesia berada di antara…",["6°LU sampai 11°LS","0° sampai 90°","10°LU sampai 20°LU","20°LS sampai 30°LS"],0],
+["Samudra di sebelah selatan Indonesia adalah…",["Hindia","Pasifik","Atlantik","Arktik"],0],
+["Ilmu yang mempelajari permukaan bumi adalah…",["Geografi","Sejarah","Ekonomi","Antropologi"],0]],
+"Matematika":[
+["12 × 12 = …",["124","144","164","134"],1],
+["Akar kuadrat dari 169 adalah…",["11","12","13","14"],2],
+["Jika 2x + 6 = 14, maka x = …",["3","4","5","8"],1],
+["Luas lingkaran berjari-jari 7 (π = 22/7) adalah…",["144","154","164","44"],1],
+["Jumlah sudut dalam segitiga adalah…",["90°","180°","270°","360°"],1],
+["25% dari 80 adalah…",["15","20","25","30"],1],
+["Hasil dari 3² + 4² adalah…",["12","25","49","7"],1],
+["Keliling persegi dengan sisi 6 adalah…",["12","24","36","18"],1],
+["Nilai dari 5! adalah…",["25","60","120","24"],2],
+["Jika 3x = 21, maka x = …",["6","7","8","9"],1]],
+"Bahasa Indonesia":[
+["Kata baku yang benar adalah…",["Apotik","Apotek","Apoteck","Appotek"],1],
+["Sinonim kata “cantik” adalah…",["Elok","Buruk","Kusam","Lusuh"],0],
+["Majas yang membandingkan memakai kata “seperti” disebut…",["Metafora","Simile","Hiperbola","Ironi"],1],
+["Antonim kata “rajin” adalah…",["Malas","Tekun","Giat","Ulet"],0],
+["Gagasan utama dalam paragraf disebut…",["Ide pokok","Simpulan","Judul","Tema"],0],
+["Kata ulang “anak-anak” termasuk…",["Dwilingga","Dwipurwa","Dwiwasana","Berimbuhan"],0],
+["Teks yang bertujuan membujuk pembaca disebut teks…",["Persuasi","Narasi","Deskripsi","Prosedur"],0],
+["Antonim kata “kaya” adalah…",["Miskin","Makmur","Mewah","Berada"],0],
+["Penulisan kata depan yang benar adalah…",["di rumah","dirumah","di-rumah","dirumah."],0],
+["Unsur intrinsik yang menggambarkan watak tokoh adalah…",["Penokohan","Latar","Alur","Amanat"],0],
+["Kalimat “Ibu memasak nasi” berpola…",["S-P-O","S-P","P-S","S-P-K"],0],
+["Kata “mengapa” termasuk kata…",["Tanya","Sifat","Kerja","Benda"],0],
+["Tanda baca di akhir kalimat tanya adalah…",["Titik","Tanda tanya","Koma","Titik dua"],1],
+["Kalimat yang berisi perintah disebut kalimat…",["Imperatif","Deklaratif","Interogatif","Eksklamatif"],0],
+["Puisi disusun dalam larik dan…",["Bait","Paragraf","Bab","Alinea"],0]],
+"Bahasa Inggris":[
+["She ___ to school every day.",["goes","go","going","gone"],0],
+["Past tense dari “eat” adalah…",["eated","ate","eaten","eating"],1],
+["Antonim “hot” adalah…",["warm","cold","cool","mild"],1],
+["I ___ reading a book now.",["am","is","are","was"],0],
+["Bentuk jamak “child” adalah…",["childs","childes","children","childrens"],2],
+["Terjemahan “Saya lapar” adalah…",["I am hungry","I am angry","I am happy","I am tired"],0],
+["They ___ playing football yesterday.",["was","were","are","is"],1],
+["Synonym of “big” is…",["Large","Tiny","Short","Thin"],0],
+["Kata “beautiful” termasuk…",["Adjective","Verb","Noun","Adverb"],0],
+["Plural of “book” is…",["books","bookes","bookies","bookz"],0],
+["Opposite of “easy” is…",["difficult","simple","light","quick"],0],
+["She is ___ than her sister.",["taller","tallest","more tall","tall"],0],
+["Kata ganti orang ketiga jamak adalah…",["they","we","you","I"],0],
+["Past tense dari “go” adalah…",["goed","went","gone","going"],1],
+["I have ___ apple.",["a","an","the","some"],1]],
+"Persiapan PTN":[
+["Semua mahasiswa rajin belajar. Budi mahasiswa. Maka Budi…",["rajin belajar","tidak rajin belajar","malas","tidak dapat disimpulkan"],0],
+["Sinonim “efektif” adalah…",["Berhasil guna","Sia-sia","Rumit","Lambat"],0],
+["Jika f(x) = 2x + 3, maka f(4) = …",["8","11","12","14"],1],
+["Kalimat efektif adalah kalimat yang…",["panjang dan berbelit","jelas, hemat, dan sesuai kaidah","penuh kata asing","tanpa tanda baca"],1],
+["Rumus kecepatan adalah…",["v = s × t","v = s / t","v = t / s","v = s + t"],1],
+["Lawan kata “optimis” adalah…",["Pesimis","Realistis","Ambisius","Antusias"],0],
+["3 pekerja menyelesaikan tugas dalam 6 hari. 6 pekerja menyelesaikannya dalam…",["2 hari","3 hari","4 hari","12 hari"],1],
+["Jika hujan, tanah basah. Tanah tidak basah. Maka…",["Tidak hujan","Hujan","Tanah kering karena panas","Tidak dapat disimpulkan"],0],
+["Satuan energi dalam SI adalah…",["Watt","Joule","Newton","Pascal"],1],
+["Literasi adalah kemampuan…",["membaca dan memahami informasi","berhitung cepat","berlari jauh","menggambar"],0],
+["Jika x² = 49 dan x > 0, maka x = …",["5","6","7","8"],2],
+["Antonim “kontradiktif” adalah…",["Selaras","Bertentangan","Berlawanan","Bertolak belakang"],0],
+["Ibu kota provinsi Jawa Timur adalah…",["Surabaya","Malang","Kediri","Madiun"],0],
+["Sumber energi terbarukan adalah…",["Tenaga surya","Batu bara","Minyak bumi","Gas alam"],0],
+["Bilangan prima di antara berikut adalah…",["9","15","17","21"],2]],
+"Wawasan Kebangsaan Paskibraka":[
+["Paskibraka adalah singkatan dari…",["Pasukan Pengibar Bendera Pusaka","Pasukan Pengawal Bendera Pusaka","Pasukan Pembela Bendera Pusaka","Pasukan Pengibar Bendera Persatuan"],0],
+["Bendera Pusaka dijahit oleh…",["Fatmawati","Cut Nyak Dien","Kartini","Dewi Sartika"],0],
+["Bhinneka Tunggal Ika berarti…",["Berbeda-beda tetapi tetap satu","Satu untuk semua","Bersatu kita teguh","Kerja sama gotong royong"],0],
+["Sila ke-3 Pancasila berbunyi…",["Persatuan Indonesia","Kemanusiaan yang adil dan beradab","Keadilan sosial","Kerakyatan yang dipimpin hikmat"],0],
+["Susunan warna Sang Saka Merah Putih dari atas adalah…",["Merah lalu putih","Putih lalu merah","Merah lalu kuning","Biru lalu putih"],0],
+["Hari Kesaktian Pancasila diperingati setiap tanggal…",["1 Juni","1 Oktober","17 Agustus","28 Oktober"],1],
+["Dasar negara Indonesia adalah…",["Pancasila","UUD 1945","Piagam Jakarta","Garuda"],0],
+["Paskibraka tingkat nasional bertugas di…",["Istana Merdeka Jakarta","Monas","Gedung DPR","Bandara"],0],
+["Sikap yang mencerminkan cinta tanah air adalah…",["Menggunakan produk dalam negeri","Merusak fasilitas umum","Mengabaikan upacara","Membuang sampah sembarangan"],0],
+["Pembukaan UUD 1945 terdiri dari berapa alinea?",["2","3","4","5"],2],
+["Hari Sumpah Pemuda diperingati tanggal…",["28 Oktober","10 November","17 Agustus","20 Mei"],0],
+["Lambang negara Indonesia adalah…",["Garuda Pancasila","Harimau","Banteng","Elang"],0],
+["Ketua BPUPKI adalah…",["Radjiman Wedyodiningrat","Soekarno","Hatta","Sutan Sjahrir"],0],
+["Bapak Pendidikan Nasional adalah…",["Ki Hajar Dewantara","R.A. Kartini","Moh. Yamin","Ahmad Dahlan"],0],
+["Upacara bendera dipimpin oleh…",["Pembina upacara","Pembawa acara","Dirigen","Pengibar"],0]],
+"TIU":[
+["Lanjutkan deret: 2, 4, 8, 16, …",["24","32","30","36"],1],
+["Sinonim “arif” adalah…",["Bijaksana","Bodoh","Marah","Sombong"],0],
+["Antonim “maju” adalah…",["Mundur","Cepat","Besar","Tinggi"],0],
+["15% dari 200 adalah…",["20","25","30","35"],2],
+["Dokter : Rumah Sakit = Guru : …",["Sekolah","Buku","Murid","Kelas"],0],
+["Deret: 3, 6, 9, 12, …",["14","15","16","18"],1],
+["Jika A > B dan B > C, maka…",["A > C","A < C","A = C","C > A"],0],
+["Sinonim “konsisten” adalah…",["Taat asas","Berubah-ubah","Ragu","Lemah"],0],
+["Kecepatan 60 km/jam selama 2 jam menempuh jarak…",["60 km","90 km","120 km","180 km"],2],
+["Antonim “transparan” adalah…",["Tertutup","Jernih","Terang","Bening"],0],
+["Deret: 1, 4, 9, 16, …",["20","24","25","36"],2],
+["Sinonim “mutakhir” adalah…",["Terbaru","Kuno","Lama","Usang"],0],
+["Harga 3 buku Rp15.000. Harga 5 buku adalah…",["Rp20.000","Rp25.000","Rp30.000","Rp35.000"],1],
+["Hari ini Selasa. 10 hari lagi adalah hari…",["Jumat","Kamis","Sabtu","Minggu"],0],
+["Pensil : Menulis = Pisau : …",["Memotong","Memasak","Membaca","Menggambar"],0]],
+"Fisika":[
+["Satuan daya dalam SI adalah…",["Joule","Watt","Newton","Ohm"],1],
+["Rumus hukum Ohm adalah…",["V = I × R","V = I / R","V = R / I","V = I + R"],0],
+["Benda bergerak lurus dengan kecepatan tetap disebut gerak…",["GLB","GLBB","Melingkar","Parabola"],0],
+["Alat pengukur suhu adalah…",["Termometer","Barometer","Amperemeter","Higrometer"],0],
+["Bunyi tidak dapat merambat di…",["Udara","Air","Besi","Ruang hampa"],3],
+["Satuan tekanan dalam SI adalah…",["Pascal","Newton","Joule","Watt"],0],
+["Perubahan kecepatan tiap satuan waktu disebut…",["Percepatan","Gaya","Usaha","Daya"],0],
+["Lensa cembung bersifat…",["Mengumpulkan cahaya","Menyebarkan cahaya","Menyerap cahaya","Memantulkan cahaya"],0],
+["Rumus usaha adalah…",["W = F × s","W = F / s","W = m × v","W = s / t"],0],
+["Gelombang yang tidak memerlukan medium adalah…",["Elektromagnetik","Bunyi","Air","Tali"],0],
+["Energi benda yang bergerak disebut…",["Energi kinetik","Energi potensial","Energi kimia","Energi panas"],0],
+["Satuan frekuensi adalah…",["Hertz","Meter","Kelvin","Ampere"],0],
+["Massa 2 kg dengan percepatan 3 m/s² menghasilkan gaya…",["5 N","6 N","1,5 N","9 N"],1],
+["Pembiasan cahaya terjadi saat cahaya melewati…",["Dua medium berbeda","Ruang kosong","Medium yang sama","Cermin datar"],0],
+["Alat pengukur kuat arus listrik adalah…",["Amperemeter","Voltmeter","Ohmmeter","Barometer"],0]],
+"Kimia":[
+["Nomor atom menunjukkan jumlah…",["Proton","Neutron","Molekul","Isotop"],0],
+["pH larutan netral adalah…",["0","7","10","14"],1],
+["Rumus kimia garam dapur adalah…",["NaCl","KCl","CaCO3","H2SO4"],0],
+["Gas mulia berikut adalah…",["Oksigen","Helium","Nitrogen","Hidrogen"],1],
+["Asam memiliki rasa…",["Pahit","Manis","Asam","Asin"],2],
+["Lambang unsur emas adalah…",["Au","Ag","Fe","Cu"],0],
+["Partikel bermuatan negatif dalam atom adalah…",["Elektron","Proton","Neutron","Nukleon"],0],
+["Rumus kimia karbon dioksida adalah…",["CO2","CO","C2O","O2C"],0],
+["Zat yang mempercepat reaksi tanpa ikut habis disebut…",["Katalis","Reaktan","Produk","Inhibitor"],0],
+["Logam yang cair pada suhu kamar adalah…",["Raksa","Besi","Emas","Tembaga"],0],
+["pH di bawah 7 menunjukkan larutan…",["Asam","Basa","Netral","Garam"],0],
+["Campuran yang serba sama disebut…",["Homogen","Heterogen","Suspensi","Koloid"],0],
+["Rumus kimia asam sulfat adalah…",["H2SO4","HCl","HNO3","NaOH"],0],
+["Perkaratan besi memerlukan…",["Oksigen dan air","Nitrogen","Helium","Argon"],0],
+["Gas paling melimpah di atmosfer bumi adalah…",["Nitrogen","Oksigen","Argon","Karbon dioksida"],0]],
+"Biologi":[
+["Pembawa sifat keturunan terdapat pada…",["DNA","Lemak","Air","Mineral"],0],
+["Darah dipompa ke seluruh tubuh oleh…",["Jantung","Paru-paru","Ginjal","Hati"],0],
+["Hewan pemakan tumbuhan disebut…",["Herbivora","Karnivora","Omnivora","Dekomposer"],0],
+["Perubahan ulat menjadi kupu-kupu disebut…",["Metamorfosis","Fotosintesis","Fermentasi","Evolusi"],0],
+["Vitamin yang terbentuk dengan bantuan sinar matahari adalah…",["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],3],
+["Pembuluh pengangkut air dari akar ke daun adalah…",["Xilem","Floem","Kambium","Epidermis"],0],
+["Sel darah merah berfungsi mengangkut…",["Oksigen","Antibodi","Hormon","Vitamin"],0],
+["Kingdom dari jamur adalah…",["Fungi","Plantae","Animalia","Monera"],0],
+["Organ penyaring darah pada manusia adalah…",["Ginjal","Lambung","Usus","Limpa"],0],
+["Hewan yang bernapas dengan insang adalah…",["Ikan","Kucing","Burung","Ular"],0],
+["Penyerbukan adalah jatuhnya serbuk sari ke…",["Kepala putik","Tangkai daun","Akar","Batang"],0],
+["Tempat terjadinya fotosintesis adalah…",["Kloroplas","Mitokondria","Ribosom","Vakuola"],0],
+["Ilmu tentang hubungan makhluk hidup dan lingkungannya adalah…",["Ekologi","Genetika","Anatomi","Taksonomi"],0],
+["Golongan darah donor universal adalah…",["O","A","B","AB"],0],
+["Enzim amilase dalam air liur mencerna…",["Karbohidrat","Protein","Lemak","Vitamin"],0]],
+"Sejarah":[
+["Perang Diponegoro terjadi pada tahun…",["1825-1830","1900-1905","1945-1949","1596-1600"],0],
+["Candi Borobudur adalah peninggalan agama…",["Buddha","Hindu","Islam","Kristen"],0],
+["Organisasi pergerakan nasional pertama adalah…",["Budi Utomo","Sarekat Islam","PNI","Indische Partij"],0],
+["Peristiwa Rengasdengklok terjadi sebelum…",["Proklamasi","Sumpah Pemuda","Perang Diponegoro","Konferensi Asia Afrika"],0],
+["Konferensi Asia Afrika diselenggarakan di…",["Bandung","Jakarta","Surabaya","Yogyakarta"],0],
+["Kerajaan maritim besar di Sumatra adalah…",["Sriwijaya","Singasari","Demak","Mataram"],0],
+["Sumpah Palapa diucapkan oleh…",["Gajah Mada","Hayam Wuruk","Raden Wijaya","Airlangga"],0],
+["VOC didirikan oleh bangsa…",["Belanda","Portugis","Inggris","Jepang"],0],
+["Jepang menduduki Indonesia pada tahun…",["1942","1930","1950","1920"],0],
+["Peristiwa 10 November 1945 terjadi di…",["Surabaya","Bandung","Medan","Semarang"],0],
+["Teks Proklamasi dibacakan di…",["Jalan Pegangsaan Timur 56","Istana Merdeka","Gedung Sate","Lapangan Banteng"],0],
+["R.A. Kartini dikenal sebagai tokoh…",["Emansipasi wanita","Perang Padri","Sumpah Pemuda","Perang Aceh"],0],
+["Perang Padri terjadi di…",["Sumatra Barat","Jawa Tengah","Bali","Maluku"],0],
+["Tokoh yang memimpin Perang Aceh adalah…",["Teuku Umar","Pattimura","Imam Bonjol","Hasanuddin"],0],
+["Reformasi Indonesia terjadi pada tahun…",["1998","1966","1945","2004"],0]]};
+for(let n=0;n<20;n++){const a=3+Math.floor(Math.random()*17),b=2+Math.floor(Math.random()*12),t=n%4,r=[a+b,a*b,a*b+a,a*a][t],s=[`${a} + ${b} = …`,`${a} × ${b} = …`,`${a} × ${b} + ${a} = …`,`${a}² = …`][t],o=new Set([r]);while(o.size<4)o.add(Math.abs(r+Math.floor(Math.random()*19)-9));D["Matematika"].push(["Hasil dari "+s,[...o].map(String),0])}
+const E={"Pengetahuan Umum":"🌏","TKJ":"💻","IPA":"🔬","IPS":"🗺️","Matematika":"➕","Bahasa Indonesia":"📖","Bahasa Inggris":"🇬🇧","Persiapan PTN":"🎓","Wawasan Kebangsaan Paskibraka":"🇮🇩","TIU":"🧠","Fisika":"⚡","Kimia":"🧪","Biologi":"🧬","Sejarah":"🏛️"};
+const K=Object.keys(D),A=document.getElementById("app");
+let sub,qs,i,sc,an,nm="",mail="";
+function home(){
+A.innerHTML=`<h1>Kuis Pintar SMA/SMK 🔥</h1><p class="m">Pilih mapel, gas jawab, cek skormu. Kamu pasti bisa!</p>
+<label>Nama kamu<input id="n" value="${nm}" placeholder="Tulis namamu" autocomplete="name"></label>
+<div class="g">${K.map((k,j)=>`<button class="s" onclick="start(${j})">${E[k]||""} ${k}</button>`).join("")}</div>
+<footer>Instagram: <a href="https://instagram.com/sbravhe" target="_blank" rel="noopener">@sbravhe</a></footer>`}
+function start(j){nm=document.getElementById("n").value.trim()||"Peserta";sub=K[j];qs=[...D[sub]].sort(()=>Math.random()-.5).slice(0,30).map(q=>{const c=q[1][q[2]],o=[...q[1]].sort(()=>Math.random()-.5);return[q[0],o,o.indexOf(c)]});i=0;sc=0;an=[];show()}
+function show(){const q=qs[i];
+A.innerHTML=`<div class="bar"><i style="width:${i/qs.length*100}%"></i></div><p class="m">${sub}, soal ${i+1} dari ${qs.length}</p>
+<div class="q">${q[0]}</div>${q[1].map((o,j)=>`<button class="o" onclick="pick(${j})">${o}</button>`).join("")}
+<button class="p" id="nx" hidden onclick="nxt()">${i+1<qs.length?"Soal berikutnya":"Lihat hasil"}</button>`}
+function pick(j){if(an[i]!=null)return;an[i]=j;const q=qs[i];if(j==q[2])sc++;
+document.querySelectorAll(".o").forEach((b,k)=>{b.disabled=true;if(k==q[2])b.classList.add("ok");else if(k==j)b.classList.add("no")});
+document.getElementById("nx").hidden=false}
+function nxt(){i++;i<qs.length?show():end()}
+function end(){const t=qs.length,p=Math.round(sc/t*100);
+const w=qs.map((q,k)=>an[k]==q[2]?null:{q:q[0],a:q[1][an[k]],b:q[1][q[2]]}).filter(Boolean);
+const body=`Nama: ${nm}\nMapel: ${sub}\nSkor: ${sc}/${t} (${p}%)\n\nSoal yang salah:\n`+(w.map((x,k)=>`${k+1}. ${x.q}\nJawabanmu: ${x.a}\nYang benar: ${x.b}`).join("\n\n")||"Semua benar!");
+mail=`mailto:${EM}?subject=${encodeURIComponent("Hasil kuis "+sub+" - "+nm)}&body=${encodeURIComponent(body)}`;
+A.innerHTML=`<p class="m">${nm}, hasil kuis ${sub}</p><div class="big">${sc}/${t}</div><p class="m">Nilai ${p}. ${p>=80?"Gokil, auto sepuh! 🔥":p>=60?"Lumayan nih, dikit lagi! 💪":"Santai, coba lagi pasti naik! 🚀"}</p>
+${w.length?"<h2>Yang perlu dipelajari lagi</h2>"+w.map(x=>`<div class="w">${x.q}<br>Jawabanmu: ${x.a}<br><b>Yang benar: ${x.b}</b></div>`).join(""):"<h2>Semua jawabanmu benar</h2>"}
+<button class="p" onclick="location.href=mail">📩 Kirim hasil ke email</button><button class="p l" onclick="start(${K.indexOf(sub)})">Ulangi</button><button class="p l" onclick="home()">Pilih mapel lain</button>
+<footer>Instagram: <a href="https://instagram.com/sbravhe" target="_blank" rel="noopener">@sbravhe</a></footer>`}
+home();
+</script></body></html>
